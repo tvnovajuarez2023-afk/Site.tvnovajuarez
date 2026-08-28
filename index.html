@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TV Nova Juarez · IPTV profissional</title>
+    <!-- Font Awesome (ícones) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #0b0e14;
+            color: #f0f4fc;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER com logo */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 20px 0;
+            border-bottom: 1px solid #2a313c;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-area img {
+            max-height: 70px;
+            width: auto;
+            display: block;
+        }
+
+        .site-title {
+            font-size: 1.7rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #f7c948, #f0a500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .whatsapp-header {
+            background: #25D366;
+            padding: 10px 20px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: #fff;
+            text-decoration: none;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .whatsapp-header i {
+            font-size: 1.3rem;
+        }
+
+        .whatsapp-header:hover {
+            background: #1ebe5c;
+            transform: scale(1.02);
+        }
+
+        /* player central */
+        .player-section {
+            margin: 30px 0 40px;
+            background: #131a22;
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+            border: 1px solid #2d3742;
+        }
+
+        .player-wrapper {
+            position: relative;
+            padding-bottom: 42%; /* proporção 16:9 mais suave */
+            height: 0;
+            overflow: hidden;
+            border-radius: 18px;
+            background: #000;
+        }
+
+        .player-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 50px 0 25px;
+            letter-spacing: -0.3px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 60px;
+            height: 4px;
+            background: #f7c948;
+            border-radius: 4px;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+            margin: 25px 0 10px;
+        }
+
+        .plan-card {
+            background: #171f29;
+            border-radius: 28px;
+            padding: 28px 20px 24px;
+            border: 1px solid #2e3845;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-6px);
+            border-color: #f7c948;
+            box-shadow: 0 14px 28px rgba(247, 201, 72, 0.15);
+        }
+
+        .plan-card .plan-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .plan-card .plan-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #f7c948;
+            margin: 12px 0 6px;
+        }
+
+        .plan-card .plan-desc {
+            color: #b0c0d0;
+            font-size: 0.95rem;
+            margin: 10px 0 18px;
+            flex: 1;
+        }
+
+        .plan-card .btn-wp {
+            background: #25D366;
+            border: none;
+            padding: 14px 10px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 8px;
+            text-decoration: none;
+            letter-spacing: 0.3px;
+        }
+
+        .plan-card .btn-wp i {
+            font-size: 1.3rem;
+        }
+
+        .plan-card .btn-wp:hover {
+            background: #1ebe5c;
+            transform: scale(1.02);
+        }
+
+        .badge-revenda {
+            background: #2d3742;
+            color: #f7c948;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .info-apps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            background: #131a22;
+            border-radius: 28px;
+            padding: 30px 25px;
+            margin: 40px 0;
+            border: 1px solid #2a313c;
+            align-items: center;
+        }
+
+        .info-apps img {
+            max-width: 100%;
+            border-radius: 18px;
+            border: 1px solid #3a4452;
+            height: auto;
+            max-height: 240px;
+            object-fit: contain;
+            background: #0f151d;
+        }
+
+        .info-apps .app-text {
+            flex: 1;
+        }
+
+        .info-apps .app-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #f7c948;
+        }
+
+        .info-apps .app-text p {
+            color: #cbd8e8;
+        }
+
+        .footer {
+            margin-top: 60px;
+            padding: 30px 0 20px;
+            border-top: 1px solid #262e3a;
+            text-align: center;
+            color: #8a9aa8;
+            font-size: 0.9rem;
+        }
+
+        .footer strong {
+            color: #f7c948;
+        }
+
+        /* responsivo */
+        @media (max-width: 700px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            .logo-area img {
+                max-height: 55px;
+            }
+            .site-title {
+                font-size: 1.2rem;
+            }
+            .player-wrapper {
+                padding-bottom: 56%;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .plans-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .plans-grid {
+                grid-template-columns: 1fr;
+            }
+            .info-apps {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* estilo dos links de imagem (postimg) */
+        .app-img-link img {
+            max-width: 100%;
+            border-radius: 12px;
+            border: 1px solid #33404f;
+            background: #0f151d;
+        }
+
+        .app-img-link {
+            display: inline-block;
+        }
+
+        .flex-images {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER com logo (esquerda) -->
+    <header class="header">
+        <div class="logo-area">
+            <a href="https://postimg.cc/wtKCXtPS" target="_blank" title="Logo TV Nova Juarez">
+                <img src="https://i.postimg.cc/wtKCXtPS/lv-0-20260616101447.png" alt="Logo TV Nova Juarez" style="max-height:70px;">
+            </a>
+            <span class="site-title">TV Nova Juarez</span>
+        </div>
+        <a href="https://wa.me/5521977519001" target="_blank" class="whatsapp-header">
+            <i class="fab fa-whatsapp"></i> (21) 97751-9001
+        </a>
+    </header>
+
+    <!-- PLAYER central (m3u8) -->
+    <section class="player-section">
+        <div class="player-wrapper">
+            <iframe src="https://stmv2.webtvninjas.com.br/tvnovajuarez/tvnovajuarez/playlist.m3u8" 
+                    allowfullscreen 
+                    loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- PLANOS IPTV -->
+    <h2 class="section-title">📺 Planos IPTV</h2>
+    <div class="plans-grid">
+        <!-- 25 mensal -->
+        <div class="plan-card">
+            <div class="plan-name">Mensal</div>
+            <div class="plan-price">R$ 25</div>
+            <div class="plan-desc">Acesso completo por 30 dias</div>
+            <a href="https://wa.me/5521977519001?text=Olá!%20Gostaria%20do%20plano%20MENSAL%20R$25" target="_blank" class="btn-wp">
+                <i class="fab fa-whatsapp"></i> Assinar via WhatsApp
+            </a>
+        </div>
+        <!-- 150 seis meses -->
+        <div class="plan-card">
+            <div class="plan-name">Semestral</div>
+            <div class="plan-price">R$ 150</div>
+            <div class="plan-desc">6 meses de TV Nova Juarez</div>
+            <a href="https://wa.me/5521977519001?text=Olá!%20Quero%20o%20plano%20SEMESTRAL%20R$150" target="_blank" class="btn-wp">
+                <i class="fab fa-whatsapp"></i> Assinar via WhatsApp
+            </a>
+        </div>
+        <!-- 300 anual -->
+        <div class="plan-card">
+            <div class="plan-name">Anual</div>
+            <div class="plan-price">R$ 300</div>
+            <div class="plan-desc">12 meses com melhor custo-benefício</div>
+            <a href="https://wa.me/5521977519001?text=Olá!%20Quero%20o%20plano%20ANUAL%20R$300" target="_blank" class="btn-wp">
+                <i class="fab fa-whatsapp"></i> Assinar via WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <!-- PLANOS SERVIDOR REVENDAS -->
+    <h2 class="section-title" style="margin-top:50px;">🔄 Planos Revenda</h2>
+    <div class="plans-grid">
+        <div class="plan-card">
+            <span class="badge-revenda">Revenda</span>
+            <div class="plan-name">Plano 100</div>
+            <div class="plan-price">R$ 100</div>
+            <div class="plan-desc">Mensal · ideal para começar</div>
+            <a href="https://wa.me/5521977519001?text=Olá!%20Quero%20o%20plano%20REVENDA%20100" target="_blank" class="btn-wp">
+                <i class="fab fa-whatsapp"></i> Contatar
+            </a>
+        </div>
+        <div class="plan-card">
+            <span class="badge-revenda">Revenda</span>
+            <div class="plan-name">Plano 200</div>
+            <div class="plan-price">R$ 200</div>
+            <div class="plan-desc">Mensal · mais canais e estabilidade</div>
+            <a href="https://wa.me/5521977519001?text=Olá!%20Quero%20o%20plano%20REVENDA%20200" target="_blank" class="btn-wp">
+                <i class="fab fa-whatsapp"></i> Contatar
+            </a>
+        </div>
+        <div class="plan-card">
+            <span class="badge-revenda">Revenda</span>
+            <div class="plan-name">Plano 400</div>
+            <div class="plan-price">R$ 400</div>
+            <div class="plan-desc">Mensal · pacote premium para revenda</div>
+            <a href="https://wa.me/5521977519001?text=Olá!%20Quero%20o%20plano%20REVENDA%20400" target="_blank" class="btn-wp">
+                <i class="fab fa-whatsapp"></i> Contatar
+            </a>
+        </div>
+    </div>
+
+    <!-- CRIAÇÃO DE SERVIDORES -->
+    <h2 class="section-title" style="margin-top:50px;">⚙️ Criação de Servidores</h2>
+    <div class="plans-grid">
+        <div class="plan-card">
+            <div class="plan-name">Servidor IPTV</div>
+            <div class="plan-price">R$ 800</div>
+            <div class="plan-desc">Mensal · infraestrutura completa</div>
+            <a href="https://wa.me/5521977519001?text=Olá!%20Quero%20o%20plano%20SERVIDOR%20R$800" target="_blank" class="btn-wp">
+                <i class="fab fa-whatsapp"></i> Falar com dono
+            </a>
+        </div>
+        <div class="plan-card">
+            <div class="plan-name">Taxa abertura</div>
+            <div class="plan-price">R$ 1.200</div>
+            <div class="plan-desc">Única · ativação e configuração</div>
+            <a href="https://wa.me/5521977519001?text=Olá!%20Quero%20a%20TAXA%20DE%20ABERTURA%20R$1200" target="_blank" class="btn-wp">
+                <i class="fab fa-whatsapp"></i> Falar com dono
+            </a>
+        </div>
+    </div>
+
+    <!-- CRIAÇÃO DE APLICATIVOS -->
+    <h2 class="section-title" style="margin-top:50px;">📱 Criação de Apps</h2>
+    <div class="plans-grid">
+        <div class="plan-card">
+            <div class="plan-name">App básico</div>
+            <div class="plan-price">R$ 50</div>
+            <div class="plan-desc">Mensal · app personalizado</div>
+            <a href="https://wa.me/5521977519001?text=Olá!%20Quero%20o%20APP%20R$50" target="_blank" class="btn-wp">
+                <i class="fab fa-whatsapp"></i> Falar com dono
+            </a>
+        </div>
+        <div class="plan-card">
+            <div class="plan-name">App avançado</div>
+            <div class="plan-price">R$ 70</div>
+            <div class="plan-desc">Mensal · com recursos extras</div>
+            <a href="https://wa.me/5521977519001?text=Olá!%20Quero%20o%20APP%20R$70" target="_blank" class="btn-wp">
+                <i class="fab fa-whatsapp"></i> Falar com dono
+            </a>
+        </div>
+        <div class="plan-card">
+            <div class="plan-name">Taxa abertura app</div>
+            <div class="plan-price">R$ 100</div>
+            <div class="plan-desc">Única · desenvolvimento inicial</div>
+            <a href="https://wa.me/5521977519001?text=Olá!%20Quero%20TAXA%20APP%20R$100" target="_blank" class="btn-wp">
+                <i class="fab fa-whatsapp"></i> Falar com dono
+            </a>
+        </div>
+    </div>
+
+    <!-- INFORMAÇÕES DE APLICATIVOS E VALORES (imagens) -->
+    <div class="info-apps">
+        <div class="app-text">
+            <h3><i class="fas fa-mobile-alt" style="color:#f7c948;margin-right:8px;"></i> Aplicativos TV Nova Juarez</h3>
+            <p>Versões para Android, Smart TV e mais. Clique nas imagens para ver detalhes.</p>
+        </div>
+        <div class="flex-images">
+            <a href="https://postimg.cc/VdW0QM9Z" target="_blank" class="app-img-link">
+                <img src="https://i.postimg.cc/VdW0QM9Z/IMG-20260818-WA0098.jpg" alt="App TV Nova Juarez 1" style="max-height:160px;">
+            </a>
+            <a href="https://postimg.cc/gxBJmKxw" target="_blank" class="app-img-link">
+                <img src="https://i.postimg.cc/gxBJmKxw/Screenshot-20260818-105717.jpg" alt="App TV Nova Juarez 2" style="max-height:160px;">
+            </a>
+        </div>
+    </div>
+
+    <!-- EMPRESA OFICIAL + INFORMAÇÕES GERAIS -->
+    <div style="background:#131a22; border-radius:28px; padding:25px 28px; border:1px solid #2a313c; margin: 20px 0 30px;">
+        <h3 style="color:#f7c948; font-size:1.7rem; margin-bottom:8px;">🏢 TV Nova Juarez · Oficial</h3>
+        <p style="color:#bccadc; font-size:1rem; max-width:700px;">
+            Empresa consolidada no mercado de IPTV. Planos para todos os perfis, suporte dedicado e 
+            infraestrutura de ponta. <br> 
+            <span style="display:inline-block; margin-top:12px; background:#1f2a34; padding:5px 18px; border-radius:60px; color:#f7c948;">
+                <i class="fas fa-check-circle" style="margin-right:6px;"></i> 100% legal e estável
+            </span>
+        </p>
+        <!-- botão whatsapp geral (dono) -->
+        <a href="https://wa.me/5521977519001" target="_blank" style="display:inline-flex; align-items:center; gap:12px; background:#25D366; padding:12px 30px; border-radius:60px; color:#fff; font-weight:700; text-decoration:none; margin-top:18px; font-size:1.1rem;">
+            <i class="fab fa-whatsapp fa-2x"></i> Fale com o dono (21) 97751-9001
+        </a>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p>© 2026 <strong>TV Nova Juarez</strong> · Todos os direitos reservados · <i class="fas fa-shield-alt" style="margin:0 6px;"></i> IPTV profissional</p>
+        <p style="margin-top:6px; font-size:0.8rem;">Ao clicar em qualquer plano, você será redirecionado ao WhatsApp do proprietário.</p>
+    </div>
+
+</div>
+<!-- fim container -->
+
+</body>
+</html>
